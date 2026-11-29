@@ -1,0 +1,3 @@
+# Place public-safe PDF documents here (e.g. OH_JIYEONG_CV_Public.pdf).
+# Reference them as "/documents/filename.pdf" inside src/data/contact.ts.
+# IMPORTANT: Never commit sensitive personal data (phone numbers, student IDs, official transcripts).

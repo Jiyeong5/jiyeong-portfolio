@@ -1,0 +1,627 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #211B2C;
+  --color-ink-muted: #5B526B;
+  --color-accent: #9273C9;
+  --color-accent-deep: #6D4EA6;
+  --color-lavender: #E5DAFA;
+  --color-blush: #F7E5EF;
+  --color-canvas: #FAF9FC;
+  --color-surface: #F3F0F9;
+  --color-obsidian: #100C18;
+  --color-obsidian-card: #181224;
+
+  --font-serif-editorial: "Cormorant Garamond", "Noto Serif KR", "Noto Serif SC", Georgia, serif;
+  --font-sans-editorial: "Plus Jakarta Sans", "Noto Sans KR", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono-data: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-editorial);
+    background-color: #FAF9FC;
+    color: #211B2C;
+    scroll-behavior: smooth;
+  }
+
+  html[lang="ko"] body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  html[lang="zh-CN"] body {
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.75;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-data {
+  font-family: var(--font-mono-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gertin-inspired atmospheric sky gradients */
+.gertin-hero-sky {
+  background:
+    radial-gradient(ellipse 62% 54% at 62% 36%, rgba(250, 214, 218, 0.9) 0%, rgba(250, 214, 218, 0) 68%),
+    radial-gradient(ellipse 60% 54% at 22% 24%, rgba(112, 82, 224, 0.94) 0%, rgba(112, 82, 224, 0) 70%),
+    radial-gradient(ellipse 56% 58% at 88% 22%, rgba(86, 62, 206, 0.9) 0%, rgba(86, 62, 206, 0) 68%),
+    radial-gradient(ellipse 76% 56% at 48% 66%, rgba(198, 152, 232, 0.86) 0%, rgba(198, 152, 232, 0) 72%),
+    linear-gradient(180deg, #4B33A8 0%, #815CD4 38%, #BC8CE4 72%, #F1DCEB 100%);
+}
+
+.gertin-journey-sky {
+  background:
+    radial-gradient(ellipse 64% 58% at 78% 30%, rgba(108, 70, 225, 0.92) 0%, rgba(108, 70, 225, 0) 65%),
+    radial-gradient(ellipse 66% 58% at 18% 36%, rgba(190, 68, 220, 0.88) 0%, rgba(190, 68, 220, 0) 68%),
+    radial-gradient(ellipse 70% 52% at 52% 62%, rgba(240, 146, 220, 0.78) 0%, rgba(240, 146, 220, 0) 70%),
+    linear-gradient(135deg, #9844D4 0%, #7C5AE2 46%, #A368DB 78%, #F4DCEB 100%);
+}
+
+.gertin-cta-sky {
+  background:
+    radial-gradient(ellipse 62% 60% at 22% 35%, rgba(114, 84, 222, 0.9) 0%, rgba(114, 84, 222, 0) 68%),
+    radial-gradient(ellipse 65% 60% at 74% 38%, rgba(226, 134, 212, 0.86) 0%, rgba(226, 134, 212, 0) 70%),
+    linear-gradient(145deg, #6E56CF 0%, #9273C9 48%, #D39ADB 80%, #F7E5EF 100%);
+}
+
+.gertin-stat-accent {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(247, 229, 239, 0.55) 0%, rgba(247, 229, 239, 0) 54%),
+    linear-gradient(155deg, #8B5CF6 0%, #6D4EA6 48%, #3B287C 100%);
+}
+
+/* Soft organic atmospheric stardust shimmer (non-grid) */
+.sky-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 28% 48%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 42% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 67% 28%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 81% 19%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 76% 54%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 19% 68%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 89% 42%, rgba(255, 255, 255, 0.65), transparent);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: floatSlow 8s ease-in-out infinite 1.2s;
+}
+
+/* ==========================================================================
+   HERO SECTION — Gertin-Inspired Living Aurora, Volumetric Clouds & Keywords
+   ========================================================================== */
+
+.hero-stage {
+  background-color: #241468;
+  isolation: isolate;
+}
+
+/* Deep rich cosmic violet-indigo base canvas for strong bright/dark contrast */
+.hero-aurora-base {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 96%, rgba(250, 206, 232, 0.85) 0%, rgba(250, 206, 232, 0) 62%),
+    linear-gradient(150deg, #1E1162 0%, #3720AE 34%, #6540CC 66%, #9B64DE 100%);
+}
+
+/* Shared aurora luminous light lobe */
+.hero-aurora-lobe {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* 1. Deep indigo-cobalt contrast pool sweeping upper-right */
+.hero-aurora-lobe-indigo {
+  top: -30%;
+  right: -14%;
+  width: 72%;
+  height: 84%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 14, 128, 0.88) 0%,
+    rgba(46, 26, 182, 0.64) 30%,
+    rgba(64, 38, 198, 0.22) 54%,
+    rgba(64, 38, 198, 0) 72%
+  );
+  animation: auroraOrbitA 19s ease-in-out infinite alternate;
+}
+
+/* 1b. Deep royal blue-violet contrast pocket near upper-center-left */
+.hero-aurora-lobe-indigo-left {
+  top: -24%;
+  left: 10%;
+  width: 58%;
+  height: 70%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(38, 20, 168, 0.78) 0%,
+    rgba(62, 36, 202, 0.42) 34%,
+    rgba(72, 44, 208, 0.12) 56%,
+    rgba(72, 44, 208, 0) 74%
+  );
+  animation: auroraOrbitF 23s ease-in-out infinite alternate;
+}
+
+/* 2. Warm sunlit peach-apricot glow sweeping diagonally across center-right (Gertin signature) */
+.hero-aurora-lobe-peach {
+  top: -12%;
+  right: 8%;
+  width: 62%;
+  height: 92%;
+  background: radial-gradient(
+    ellipse 46% 64% at 54% 48%,
+    rgba(255, 206, 178, 0.90) 0%,
+    rgba(255, 176, 186, 0.68) 32%,
+    rgba(244, 146, 206, 0.24) 56%,
+    rgba(244, 146, 206, 0) 74%
+  );
+  animation: auroraOrbitB 16s ease-in-out infinite alternate;
+}
+
+/* 3. Radiant magenta-rose bloom drifting from upper-left toward center */
+.hero-aurora-lobe-rose {
+  top: -18%;
+  left: -12%;
+  width: 66%;
+  height: 76%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 142, 226, 0.80) 0%,
+    rgba(198, 120, 246, 0.46) 32%,
+    rgba(182, 108, 242, 0.14) 56%,
+    rgba(182, 108, 242, 0) 72%
+  );
+  animation: auroraOrbitC 21s ease-in-out infinite alternate;
+}
+
+/* 4. Luminous lavender-periwinkle veil floating across left-lower sky */
+.hero-aurora-lobe-lavender {
+  bottom: 6%;
+  left: -14%;
+  width: 72%;
+  height: 70%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(222, 192, 255, 0.78) 0%,
+    rgba(176, 142, 252, 0.44) 34%,
+    rgba(154, 122, 248, 0.12) 56%,
+    rgba(154, 122, 248, 0) 72%
+  );
+  animation: auroraOrbitD 18s ease-in-out infinite alternate;
+}
+
+/* 5. Warm coral-apricot highlight breathing across lower-right & mid-center */
+.hero-aurora-lobe-coral {
+  bottom: 10%;
+  left: 34%;
+  width: 58%;
+  height: 62%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 188, 168, 0.78) 0%,
+    rgba(250, 154, 204, 0.42) 34%,
+    rgba(248, 152, 206, 0.12) 56%,
+    rgba(248, 152, 206, 0) 72%
+  );
+  animation: auroraOrbitE 15s ease-in-out infinite alternate;
+}
+
+/* 6. Deep royal violet tonal depth core behind hero headline */
+.hero-aurora-lobe-violet-core {
+  top: 10%;
+  left: 14%;
+  width: 64%;
+  height: 60%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(46, 24, 168, 0.56) 0%,
+    rgba(76, 42, 198, 0.24) 38%,
+    rgba(76, 42, 198, 0) 72%
+  );
+  animation: auroraPulseCore 14s ease-in-out infinite alternate;
+}
+
+/* Sweeping translucent diagonal aurora light curtain (fast radial sweep) */
+.hero-aurora-ribbon {
+  position: absolute;
+  top: 4%;
+  left: -10%;
+  width: 120%;
+  height: 78%;
+  background: radial-gradient(
+    ellipse 60% 26% at 54% 46%,
+    rgba(255, 214, 206, 0.34) 0%,
+    rgba(238, 170, 244, 0.16) 44%,
+    rgba(232, 168, 248, 0) 72%
+  );
+  will-change: transform, opacity;
+  animation: auroraSweep 22s ease-in-out infinite alternate;
+}
+
+/* Gentle radial contrast stabilizer behind centered typography */
+.hero-readability-veil {
+  background: radial-gradient(
+    ellipse 48% 38% at 50% 42%,
+    rgba(32, 18, 98, 0.22) 0%,
+    rgba(32, 18, 98, 0.08) 54%,
+    rgba(32, 18, 98, 0) 80%
+  );
+}
+
+@keyframes auroraOrbitA {
+  0%   { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); opacity: 0.94; }
+  50%  { transform: translate3d(-16%, 12%, 0) scale(1.14) rotate(-8deg); opacity: 0.78; }
+  100% { transform: translate3d(-8%, 20%, 0) scale(1.06) rotate(6deg); opacity: 0.98; }
+}
+
+@keyframes auroraOrbitB {
+  0%   { transform: translate3d(6%, -4%, 0) scale(0.95) rotate(-14deg); opacity: 0.86; }
+  50%  { transform: translate3d(-14%, 10%, 0) scale(1.14) rotate(-6deg); opacity: 1; }
+  100% { transform: translate3d(-6%, -8%, 0) scale(1.04) rotate(-18deg); opacity: 0.9; }
+}
+
+@keyframes auroraOrbitC {
+  0%   { transform: translate3d(-4%, -2%, 0) scale(1.02); opacity: 0.82; }
+  50%  { transform: translate3d(18%, 14%, 0) scale(1.16); opacity: 0.98; }
+  100% { transform: translate3d(8%, -8%, 0) scale(0.96); opacity: 0.76; }
+}
+
+@keyframes auroraOrbitD {
+  0%   { transform: translate3d(0%, 4%, 0) scale(1); opacity: 0.76; }
+  50%  { transform: translate3d(18%, -12%, 0) scale(1.16); opacity: 0.94; }
+  100% { transform: translate3d(6%, -4%, 0) scale(1.04); opacity: 0.82; }
+}
+
+@keyframes auroraOrbitE {
+  0%   { transform: translate3d(-12%, 6%, 0) scale(0.94); opacity: 0.74; }
+  50%  { transform: translate3d(14%, -10%, 0) scale(1.16); opacity: 0.96; }
+  100% { transform: translate3d(-4%, -12%, 0) scale(1.04); opacity: 0.80; }
+}
+
+@keyframes auroraOrbitF {
+  0%   { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.84; }
+  50%  { transform: translate3d(16%, 10%, 0) scale(1.12); opacity: 0.64; }
+  100% { transform: translate3d(4%, 14%, 0) scale(0.96); opacity: 0.88; }
+}
+
+@keyframes auroraPulseCore {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(0.96); opacity: 0.64; }
+  100% { transform: translate3d(6%, 5%, 0) scale(1.12); opacity: 0.88; }
+}
+
+@keyframes auroraSweep {
+  0%   { transform: translate3d(-6%, -4%, 0) rotate(-14deg) scale(1.02); opacity: 0.65; }
+  50%  { transform: translate3d(4%, 6%, 0) rotate(-4deg) scale(1.12); opacity: 0.95; }
+  100% { transform: translate3d(8%, -6%, 0) rotate(8deg) scale(1.04); opacity: 0.72; }
+}
+
+/* ==========================================================================
+   ATMOSPHERIC MIST VEILS
+   ========================================================================== */
+
+.hero-mist-veil {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-mist-veil-1 {
+  bottom: 10%;
+  left: -18%;
+  width: 74%;
+  height: 52%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 240, 252, 0.30) 0%,
+    rgba(229, 218, 250, 0.16) 36%,
+    rgba(229, 218, 250, 0.04) 58%,
+    rgba(229, 218, 250, 0) 74%
+  );
+  animation: mistDriftA 18s ease-in-out infinite alternate;
+}
+
+.hero-mist-veil-2 {
+  bottom: 12%;
+  right: -18%;
+  width: 76%;
+  height: 54%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 224, 236, 0.34) 0%,
+    rgba(247, 229, 239, 0.16) 38%,
+    rgba(247, 229, 239, 0.04) 58%,
+    rgba(247, 229, 239, 0) 74%
+  );
+  animation: mistDriftB 22s ease-in-out infinite alternate;
+}
+
+.hero-mist-veil-3 {
+  top: 16%;
+  left: 6%;
+  width: 86%;
+  height: 46%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(229, 218, 250, 0.07) 38%,
+    rgba(229, 218, 250, 0) 72%
+  );
+  animation: mistDriftC 25s ease-in-out infinite alternate;
+}
+
+@keyframes mistDriftA {
+  0%   { transform: translate3d(-4%, 4px, 0) scale(0.96); opacity: 0.42; }
+  50%  { transform: translate3d(12%, -10px, 0) scale(1.08); opacity: 0.82; }
+  100% { transform: translate3d(20%, 2px, 0) scale(1.02); opacity: 0.52; }
+}
+
+@keyframes mistDriftB {
+  0%   { transform: translate3d(6%, -4px, 0) scale(1.04); opacity: 0.48; }
+  50%  { transform: translate3d(-12%, 8px, 0) scale(0.96); opacity: 0.86; }
+  100% { transform: translate3d(-18%, -6px, 0) scale(1.08); opacity: 0.56; }
+}
+
+@keyframes mistDriftC {
+  0%   { transform: translate3d(-8%, 0, 0); opacity: 0.32; }
+  50%  { transform: translate3d(8%, -12px, 0); opacity: 0.68; }
+  100% { transform: translate3d(-3%, 6px, 0); opacity: 0.40; }
+}
+
+/* ==========================================================================
+   VOLUMETRIC MULTI-LAYER LUMINOUS CUMULUS CLOUDS
+   ========================================================================== */
+
+.hero-cloud-horizon-bloom {
+  position: absolute;
+  inset-x: -10%;
+  bottom: 0;
+  height: 125%;
+  background:
+    radial-gradient(ellipse 46% 42% at 16% 68%, rgba(255, 194, 232, 0.52) 0%, rgba(255, 194, 232, 0.16) 44%, transparent 70%),
+    radial-gradient(ellipse 48% 44% at 84% 66%, rgba(216, 174, 255, 0.54) 0%, rgba(216, 174, 255, 0.16) 44%, transparent 70%),
+    radial-gradient(ellipse 56% 36% at 50% 80%, rgba(255, 232, 246, 0.44) 0%, rgba(255, 232, 246, 0.12) 46%, transparent 70%);
+  animation: cloudBloomPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes cloudBloomPulse {
+  0%   { opacity: 0.76; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+.hero-cloud-parallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.hero-cloud-parallax-back {
+  transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -4px), 0);
+}
+
+.hero-cloud-parallax-mid {
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -7px), 0);
+}
+
+.hero-cloud-parallax-front {
+  transform: translate3d(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * -9px), 0);
+}
+
+.hero-cloud-layer {
+  position: absolute;
+  bottom: -4px;
+  left: -9%;
+  width: 118%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hero-cloud-layer-back {
+  opacity: 0.90;
+  animation: cloudDriftBack 32s ease-in-out infinite alternate;
+}
+
+.hero-cloud-layer-mid {
+  opacity: 0.96;
+  animation: cloudDriftMid 24s ease-in-out infinite alternate;
+}
+
+.hero-cloud-layer-front {
+  opacity: 1;
+  animation: cloudDriftFront 19s ease-in-out infinite alternate;
+}
+
+/* Pre-baked volumetric outer glow in canvas pixels keeps 60fps compositing */
+.hero-cloud-canvas-back,
+.hero-cloud-canvas-mid,
+.hero-cloud-canvas-front {
+  image-rendering: auto;
+}
+
+@keyframes cloudDriftBack {
+  0%   { transform: translate3d(-2.6%, 4px, 0); }
+  50%  { transform: translate3d(0.6%, -5px, 0); }
+  100% { transform: translate3d(2.8%, 2px, 0); }
+}
+
+@keyframes cloudDriftMid {
+  0%   { transform: translate3d(2.4%, 2px, 0); }
+  50%  { transform: translate3d(-0.8%, -6px, 0); }
+  100% { transform: translate3d(-2.6%, 3px, 0); }
+}
+
+@keyframes cloudDriftFront {
+  0%   { transform: translate3d(-1.8%, 3px, 0); }
+  50%  { transform: translate3d(0.5%, -4px, 0); }
+  100% { transform: translate3d(2.2%, 1px, 0); }
+}
+
+/* ==========================================================================
+   MOUSE PARALLAX DEPTH LAYERS
+   ========================================================================== */
+
+.hero-parallax-aurora {
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 10px), 0);
+  will-change: transform;
+}
+
+.hero-parallax-orbits {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px), 0);
+  will-change: transform;
+}
+
+.hero-parallax-mist {
+  transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--my, 0) * 12px), 0);
+  will-change: transform;
+}
+
+.hero-keyword-parallax {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--kw-dx, 20px)),
+    calc(var(--my, 0) * var(--kw-dy, 14px)),
+    0
+  );
+  will-change: transform;
+}
+
+/* ==========================================================================
+   FLOATING KEYWORDS (Gertin Ethereal Frosted Glass + Luminous Square Dot)
+   ========================================================================== */
+
+.hero-keyword-float {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(196, 168, 248, 0.14) 55%,
+    rgba(140, 108, 218, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-shadow: 0 1px 10px rgba(32, 18, 86, 0.30);
+  box-shadow:
+    0 12px 32px rgba(24, 16, 62, 0.10),
+    0 0 26px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.02em;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.hero-keyword-dot {
+  box-shadow:
+    0 0 6px 1.5px rgba(255, 255, 255, 0.95),
+    0 0 14px 3px rgba(247, 229, 239, 0.65);
+}
+
+/* 5 distinct organic floating paths (14–26px vertical, 8–16px horizontal + subtle Z-depth breathing) */
+@keyframes hero-float-a {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.94; }
+  33%      { transform: translate3d(11px, -20px, 0) scale(1.03); opacity: 1; }
+  68%      { transform: translate3d(-8px, -6px, 0) scale(0.96); opacity: 0.72; }
+}
+
+@keyframes hero-float-b {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(0.98); opacity: 0.88; }
+  35%      { transform: translate3d(-14px, -24px, 0) scale(1.04); opacity: 1; }
+  70%      { transform: translate3d(9px, -8px, 0) scale(0.95); opacity: 0.70; }
+}
+
+@keyframes hero-float-c {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.86; }
+  40%      { transform: translate3d(15px, 18px, 0) scale(1.03); opacity: 1; }
+  75%      { transform: translate3d(-7px, -16px, 0) scale(0.96); opacity: 0.72; }
+}
+
+@keyframes hero-float-d {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.92; }
+  38%      { transform: translate3d(-11px, 20px, 0) scale(1.03); opacity: 1; }
+  72%      { transform: translate3d(10px, -14px, 0) scale(0.95); opacity: 0.74; }
+}
+
+@keyframes hero-float-e {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(0.98); opacity: 0.84; }
+  42%      { transform: translate3d(12px, -26px, 0) scale(1.04); opacity: 1; }
+  76%      { transform: translate3d(-10px, -8px, 0) scale(0.95); opacity: 0.70; }
+}
+
+@keyframes hero-float-mobile-a {
+  0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.92; }
+  50%      { transform: translate3d(4px, -7px, 0); opacity: 1; }
+}
+
+@keyframes hero-float-mobile-b {
+  0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.88; }
+  50%      { transform: translate3d(-4px, 6px, 0); opacity: 1; }
+}
+
+/* Sparse twinkling ambient starlight motes */
+.hero-ambient-mote {
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.75);
+  animation: moteTwinkle ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes moteTwinkle {
+  0%   { opacity: 0.18; transform: scale(0.8); }
+  100% { opacity: 0.85; transform: scale(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-slower,
+  .hero-aurora-lobe,
+  .hero-aurora-ribbon,
+  .hero-mist-veil,
+  .hero-cloud-horizon-bloom,
+  .hero-cloud-layer,
+  .hero-keyword-float,
+  .hero-ambient-mote {
+    animation: none !important;
+  }
+  .hero-parallax-aurora,
+  .hero-parallax-orbits,
+  .hero-parallax-mist,
+  .hero-cloud-parallax,
+  .hero-keyword-parallax {
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
