@@ -307,7 +307,7 @@ export function HeroSection() {
 
       <div className="relative z-20 mx-auto max-w-[860px] px-5 sm:px-8 text-center">
         <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium tracking-[0.2em] text-white/94 drop-shadow-[0_1px_12px_rgba(24,14,72,0.34)]">
-          <span>{PROFILE.displayName}</span>
+          <span>{pick(PROFILE.name)}</span>
           <span aria-hidden="true" className="text-white/65">·</span>
           <span>{PROFILE.subtitle}</span>
         </p>

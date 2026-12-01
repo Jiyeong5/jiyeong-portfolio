@@ -120,7 +120,7 @@ export function Footer() {
             </span>
           </div>
           <p className="text-xs text-[#5B526B]">
-            {PROFILE.displayName} · {pick(PROFILE.university)}
+            {pick(PROFILE.name)} · {pick(PROFILE.university)}
           </p>
         </div>
       </div>

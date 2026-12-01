@@ -69,6 +69,7 @@ export interface HonorItem {
   date: string | null;
   year: string | null;
   isSelectionOnly: boolean;
+  projectId?: string;
   title: LocalizedText;
 }
 
@@ -339,10 +340,11 @@ export const HONORS: HonorItem[] = [
     date: '2026',
     year: '2026',
     isSelectionOnly: false,
+    projectId: 'songul',
     title: {
-      ko: 'PSC 학생생활백서 공모전 은상',
-      en: 'Silver Award, PSC Student Life White Paper Competition',
-      zh: 'PSC学生生活白皮书竞赛银奖',
+      ko: '지역문제해결 PSC학생생활백서 공모전 은상 (SonGul)',
+      en: 'Silver Award — PSC Student Life White Paper Competition for Local Problem Solving (SonGul)',
+      zh: '地区问题解决PSC学生生活白皮书竞赛银奖（SonGul）',
     },
   },
   {
@@ -350,10 +352,11 @@ export const HONORS: HonorItem[] = [
     date: '2026',
     year: '2026',
     isSelectionOnly: true,
+    projectId: 'songul',
     title: {
-      ko: 'AI Rookie 본선 100팀 선정 (수상 아님)',
-      en: 'AI Rookie Competition — Top 100 finalist teams (selection, not award)',
-      zh: 'AI Rookie竞赛入围决赛百强团队（入围，非获奖）',
+      ko: '전국민 AI 경진대회 AI Rookie 본선 진출 (SonGul · 수상 아님)',
+      en: 'Finalist — AI Rookie National AI Competition (SonGul · Finalist, not award)',
+      zh: '全国AI竞赛 AI Rookie 决赛入围（SonGul · 决赛入围，非获奖）',
     },
   },
   {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowRight, Check, Copy, Mail, Medal, Trophy } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import {
   ABOUT_PARAGRAPHS,
@@ -500,10 +500,53 @@ export function HomePage() {
                       </div>
                     )}
 
-                    {project.recognition && (
-                      <p className="mt-3 text-xs font-medium text-[#F7E5EF]">
-                        {pick(project.recognition)}
-                      </p>
+                    {project.featuredAchievements && project.featuredAchievements.length > 0 ? (
+                      <div className="mt-5 border-t border-white/10 pt-4 space-y-2.5">
+                        <p className="text-xs font-medium text-[#E5DAFA]/80">
+                          {t.featuredProjects.achievementsLabel}
+                        </p>
+                        <ul className="space-y-2">
+                          {project.featuredAchievements.map((ach) => (
+                            <li
+                              key={ach.id}
+                              className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-snug"
+                            >
+                              {ach.kind === 'award' ? (
+                                <Trophy
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F4D58D]"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Medal
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9B4F5]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                <span
+                                  className={`font-data text-[11px] font-semibold ${
+                                    ach.kind === 'award' ? 'text-[#F4D58D]' : 'text-[#C9B4F5]'
+                                  }`}
+                                >
+                                  {ach.kind === 'award'
+                                    ? t.featuredProjects.awardLabel
+                                    : t.featuredProjects.finalistLabel}
+                                </span>
+                                <span aria-hidden="true" className="text-white/35">·</span>
+                                <span className="font-medium text-white/92">
+                                  {pick(ach.title)}
+                                </span>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      project.recognition && (
+                        <p className="mt-3 text-xs font-medium text-[#F7E5EF]">
+                          {pick(project.recognition)}
+                        </p>
+                      )
                     )}
 
                     <p className="mt-5 font-data text-xs text-white/55">
@@ -584,11 +627,25 @@ export function HomePage() {
                       <h4 className="text-[15px] font-medium text-[#211B2C]">
                         {pick(honor.title)}
                       </h4>
-                      <p className="mt-1 text-xs text-[#5B526B]">
-                        {honor.isSelectionOnly
-                          ? t.honorsSection.selectionType
-                          : t.honorsSection.awardType}
-                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B526B]">
+                        <span>
+                          {honor.isSelectionOnly
+                            ? t.honorsSection.selectionType
+                            : t.honorsSection.awardType}
+                        </span>
+                        {honor.projectId && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <Link
+                              to={`/projects/${honor.projectId}`}
+                              className="inline-flex items-center gap-1 font-medium text-[#6D4EA6] hover:text-[#211B2C] transition-colors"
+                            >
+                              <span>{t.pages.projects.detail.viewProjectLink}</span>
+                              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                            </Link>
+                          </>
+                        )}
+                      </div>
                     </div>
                     <span className="font-data text-xs text-[#5B526B] shrink-0">
                       {honor.date ?? t.honorsSection.datePending}

@@ -72,7 +72,7 @@ export const PROFILE = {
   name: {
     ko: '오지영',
     en: 'OH JIYEONG',
-    zh: 'OH JIYEONG',
+    zh: '吴智泳',
   } as LocalizedText,
   displayName: 'OH JIYEONG',
   heroTitle: {

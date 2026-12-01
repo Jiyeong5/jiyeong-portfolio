@@ -111,13 +111,19 @@ export function buildArchiveEntries(): ArchiveEntry[] {
       title: h.title,
       summary: h.isSelectionOnly
         ? {
-            ko: '본선 선정 (수상 아님)',
-            en: 'Finalist selection (not award)',
-            zh: '决赛入围（非获奖）',
+            ko: '본선 진출 (Finalist · 수상 아님)',
+            en: 'National Competition Finalist (not award)',
+            zh: '全国竞赛决赛入围（非获奖）',
           }
         : { ko: '수상 이력', en: 'Award recognition', zh: '获奖记录' },
-      tags: h.isSelectionOnly ? ['Finalist'] : ['Award'],
-      to: '/experiences',
+      tags: h.isSelectionOnly
+        ? h.projectId === 'songul'
+          ? ['Finalist', 'SonGul', 'AI Rookie']
+          : ['Finalist']
+        : h.projectId === 'songul'
+          ? ['Award', 'SonGul', 'PSC White Paper']
+          : ['Award'],
+      to: h.projectId ? `/projects/${h.projectId}` : '/experiences',
     });
   }
 

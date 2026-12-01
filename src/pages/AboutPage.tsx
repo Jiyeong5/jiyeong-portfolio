@@ -51,7 +51,7 @@ export function AboutPage() {
                   <div className="w-full max-w-[232px] sm:max-w-[248px] lg:max-w-[260px] overflow-hidden rounded-[18px] border border-[#211B2C]/8 bg-white shadow-[0_14px_34px_rgba(33,27,44,0.10)]">
                     <img
                       src="/images/profile.jpg"
-                      alt={`${pick(PROFILE.name)} (${PROFILE.displayName})`}
+                      alt={pick(PROFILE.name)}
                       width={1707}
                       height={2276}
                       className="block w-full h-auto"
@@ -66,9 +66,9 @@ export function AboutPage() {
                   </h2>
                   <dl className="mt-5 divide-y divide-[#211B2C]/8 text-sm">
                     <div className="py-3.5">
-                      <dt className="text-xs text-[#5B526B]">Name</dt>
+                      <dt className="text-xs text-[#5B526B]">{t.pages.about.nameLabel}</dt>
                       <dd className="mt-1 font-medium text-[#211B2C]">
-                        {pick(PROFILE.name)} ({PROFILE.displayName})
+                        {pick(PROFILE.name)}
                       </dd>
                     </div>
                     <div className="py-3.5">

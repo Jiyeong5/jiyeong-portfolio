@@ -173,11 +173,25 @@ export function ExperiencesPage() {
                     <h3 className="text-[15px] font-medium text-[#211B2C]">
                       {pick(honor.title)}
                     </h3>
-                    <p className="mt-1 text-xs text-[#5B526B]">
-                      {honor.isSelectionOnly
-                        ? t.honorsSection.selectionType
-                        : t.honorsSection.awardType}
-                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5B526B]">
+                      <span>
+                        {honor.isSelectionOnly
+                          ? t.honorsSection.selectionType
+                          : t.honorsSection.awardType}
+                      </span>
+                      {honor.projectId && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <Link
+                            to={`/projects/${honor.projectId}`}
+                            className="inline-flex items-center gap-1 font-medium text-[#6D4EA6] hover:text-[#211B2C] transition-colors"
+                          >
+                            <span>{t.pages.projects.detail.viewProjectLink}</span>
+                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                          </Link>
+                        </>
+                      )}
+                    </div>
                   </div>
                   <span className="font-data text-xs text-[#5B526B] shrink-0">
                     {honor.date ?? t.honorsSection.datePending}
