@@ -93,12 +93,11 @@ export const zh: UIStrings = {
   honorsSection: {
     kicker: '荣誉与成就',
     headingLead: '奖学金记录与',
-    headingEmphasis: '获奖及入围经历',
+    headingEmphasis: '获奖与荣誉',
     scholarshipsTitle: '奖学金经历',
-    honorsTitle: '获奖与决赛入围',
+    honorsTitle: '获奖与荣誉',
     awardType: '获奖',
-    selectionType: '决赛入围（非获奖）',
-    selectionNotice: '明确区分“决赛入围”与“获奖”，尚待核实的获奖年份暂不标注。',
+    selectionType: '决赛入围',
     datePending: '年份待确认',
   },
   researchSection: {
@@ -385,12 +384,11 @@ export const zh: UIStrings = {
     experiences: {
       title: '经历与成就',
       subtitle: '实践活动、国际交流、奖学金、荣誉及语言认证记录（与学业发展独立展示）',
-      selectedNotice: '以下活动为精选实践记录，不代表高校官方课外活动完成证明清单。',
       sections: {
         selected: '精选实践与经历',
         global: '国际交流与海外学习',
         scholarships: '奖学金经历',
-        honors: '获奖与决赛入围',
+        honors: '获奖与荣誉',
         languages: '语言能力与认证',
       },
       languageNote: '仅展示韩语、英语（TOEIC 880，考试日期待补）、汉语（双专业）及 Microsoft Azure AI 基础认证（AI-900）。',

@@ -17,6 +17,7 @@ import {
   ExperienceItem,
   ExperiencePublicPdf,
   SELECTED_EXPERIENCES,
+  toLocalizedExperienceDate,
 } from '../data/experiences';
 import {
   formatActivityNumber,
@@ -194,7 +195,9 @@ function SharingActivityCard({
           <span className="font-data text-xs font-medium tracking-[0.14em] text-[#6D4EA6]">
             {s.activityPrefix} {activityNum}
           </span>
-          <span className="font-data text-xs text-[#5B526B]">{activity.date}</span>
+          <span className="font-data text-xs text-[#5B526B]">
+            {pick(toLocalizedExperienceDate(activity.date))}
+          </span>
         </div>
 
         <h4 className="mt-2 font-editorial text-2xl sm:text-[1.68rem] font-medium leading-snug text-[#211B2C]">

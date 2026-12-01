@@ -27,6 +27,22 @@ import {
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
 
+// StrictMode-safe module cache: prevents premature worker teardown during dev double-mount
+// and avoids re-downloading the 5MB whitepaper PDF when revisiting the page.
+const pdfDocumentPromiseCache = new Map<string, Promise<pdfjsLib.PDFDocumentProxy>>();
+
+function loadCachedPdfDocument(url: string): Promise<pdfjsLib.PDFDocumentProxy> {
+  const existing = pdfDocumentPromiseCache.get(url);
+  if (existing) return existing;
+
+  const promise = pdfjsLib.getDocument({ url }).promise.catch((err) => {
+    pdfDocumentPromiseCache.delete(url);
+    throw err;
+  });
+  pdfDocumentPromiseCache.set(url, promise);
+  return promise;
+}
+
 interface PublicationBookViewerProps {
   publication: ProjectPublication;
 }
@@ -52,14 +68,11 @@ export function PublicationBookViewer({ publication }: PublicationBookViewerProp
   // Load the PDF document once in the background while Page 1 preview PNG is immediately visible
   useEffect(() => {
     let cancelled = false;
-    const loadingTask = pdfjsLib.getDocument({ url: publication.pdfUrl });
+    setPdfFailed(false);
 
-    loadingTask.promise
+    loadCachedPdfDocument(publication.pdfUrl)
       .then((doc) => {
-        if (cancelled) {
-          doc.cleanup().catch(() => {});
-          return;
-        }
+        if (cancelled) return;
         pdfDocRef.current = doc;
         setTotalPages(doc.numPages);
         setPdfReady(true);
@@ -72,11 +85,6 @@ export function PublicationBookViewer({ publication }: PublicationBookViewerProp
 
     return () => {
       cancelled = true;
-      if (pdfDocRef.current) {
-        pdfDocRef.current.cleanup().catch(() => {});
-        pdfDocRef.current = null;
-      }
-      loadingTask.destroy().catch(() => {});
     };
   }, [publication.pdfUrl]);
 
@@ -91,8 +99,8 @@ export function PublicationBookViewer({ publication }: PublicationBookViewerProp
     try {
       const page = await doc.getPage(pageNum);
       const baseViewport = page.getViewport({ scale: 1 });
-      // Target crisp high-resolution spread width (~1800px) without blowing up memory
-      const targetWidth = Math.min(1800, Math.max(1200, baseViewport.width * 2));
+      // Target crisp high-resolution spread width (~1700px) without blowing up memory
+      const targetWidth = Math.min(1700, Math.max(1200, baseViewport.width * 1.5));
       const scale = targetWidth / baseViewport.width;
       const viewport = page.getViewport({ scale });
 

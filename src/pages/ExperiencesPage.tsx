@@ -9,6 +9,7 @@ import {
   LANGUAGES_AND_QUALIFICATIONS,
   SCHOLARSHIPS,
   SELECTED_EXPERIENCES,
+  toLocalizedExperienceDate,
 } from '../data/experiences';
 import { PdfViewerModal } from '../components/PdfViewerModal';
 
@@ -35,17 +36,12 @@ export function ExperiencesPage() {
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-14 space-y-16">
         {/* 1. Selected Experiences */}
         <section aria-labelledby="exp-selected-heading">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <h2
-              id="exp-selected-heading"
-              className="font-editorial text-3xl font-medium text-[#211B2C]"
-            >
-              {t.pages.experiences.sections.selected}
-            </h2>
-            <p className="text-xs text-[#5B526B] max-w-md">
-              {t.pages.experiences.selectedNotice}
-            </p>
-          </div>
+          <h2
+            id="exp-selected-heading"
+            className="font-editorial text-3xl font-medium text-[#211B2C]"
+          >
+            {t.pages.experiences.sections.selected}
+          </h2>
 
           <div className="mt-6 divide-y divide-[#211B2C]/8 rounded-2xl border border-[#211B2C]/8 bg-white px-6 sm:px-8">
             {SELECTED_EXPERIENCES.map((exp) => (
@@ -54,7 +50,7 @@ export function ExperiencesPage() {
                 className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline"
               >
                 <span className="sm:col-span-3 font-data text-xs text-[#6D4EA6]">
-                  {exp.date}
+                  {pick(toLocalizedExperienceDate(exp.date))}
                 </span>
                 <div className="sm:col-span-9 space-y-2">
                   <h3 className="text-base font-semibold text-[#211B2C]">
@@ -162,8 +158,7 @@ export function ExperiencesPage() {
             <h2 className="font-editorial text-3xl font-medium text-[#211B2C]">
               {t.pages.experiences.sections.honors}
             </h2>
-            <p className="mt-2 text-xs text-[#5B526B]">{t.honorsSection.selectionNotice}</p>
-            <div className="mt-5 divide-y divide-[#211B2C]/8 rounded-2xl border border-[#211B2C]/8 bg-white px-6">
+            <div className="mt-6 divide-y divide-[#211B2C]/8 rounded-2xl border border-[#211B2C]/8 bg-white px-6">
               {HONORS.map((honor) => (
                 <div
                   key={honor.id}

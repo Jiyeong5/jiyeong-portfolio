@@ -104,7 +104,6 @@ export interface UIStrings {
     honorsTitle: string;
     awardType: string;
     selectionType: string;
-    selectionNotice: string;
     datePending: string;
   };
   researchSection: {
@@ -391,7 +390,6 @@ export interface UIStrings {
     experiences: {
       title: string;
       subtitle: string;
-      selectedNotice: string;
       sections: {
         selected: string;
         global: string;

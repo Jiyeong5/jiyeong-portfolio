@@ -36,9 +36,19 @@ export interface ExperienceReflection {
   quote: LocalizedText;
 }
 
+export type ExperienceDateValue = string | LocalizedText;
+
+export function toLocalizedExperienceDate(date: ExperienceDateValue): LocalizedText {
+  if (typeof date === 'string') {
+    return { ko: date, en: date, zh: date };
+  }
+  return date;
+}
+
 export interface ExperienceItem {
   id: string;
-  date: string;
+  date: ExperienceDateValue;
+  isOngoing?: boolean;
   year: string | null;
   title: LocalizedText;
   detail: LocalizedText;
@@ -104,12 +114,17 @@ export const SELECTED_EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'exp-lab',
-    date: '2025.03–2026.04',
+    date: {
+      ko: '2025.03–현재',
+      en: '2025.03–Present',
+      zh: '2025.03–至今',
+    },
+    isOngoing: true,
     year: '2025',
     title: {
-      ko: '인공지능융합연구소',
-      en: 'AI Convergence Research Institute',
-      zh: '人工智能融合研究所',
+      ko: '인공지능융합연구소(G101) 학부연구생',
+      en: 'Undergraduate Researcher, AI Convergence Research Institute (G101)',
+      zh: '人工智能融合研究所（G101）本科生研究员',
     },
     detail: {
       ko: '머신러닝 학습 및 회로 실습',
@@ -285,12 +300,18 @@ export const SELECTED_EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'exp-agent',
-    date: '2026',
+    date: '2026.09~2026.12',
     year: '2026',
+    organizationLabelType: 'host',
     title: {
-      ko: '다국어 AI 에이전트 개발 교육',
-      en: 'Multilingual AI Agent Development Program',
-      zh: '多语言AI智能体开发课程',
+      ko: '다국어 AI 에이전트 개발 고급과정 이수',
+      en: 'Advanced Multilingual AI Agent Development Program — Completed',
+      zh: '多语言AI智能体开发高级课程结业',
+    },
+    organization: {
+      ko: '부산외국어대학교 AI부트캠프사업단-모두의 연구소',
+      en: 'BUFS AI Bootcamp × MODULABS',
+      zh: '釜山外国语大学AI训练营项目组 × MODULABS',
     },
     detail: {
       ko: 'AI 융합 프로젝트 및 실습',
@@ -354,20 +375,9 @@ export const HONORS: HonorItem[] = [
     isSelectionOnly: true,
     projectId: 'songul',
     title: {
-      ko: '전국민 AI 경진대회 AI Rookie 본선 진출 (SonGul · 수상 아님)',
-      en: 'Finalist — AI Rookie National AI Competition (SonGul · Finalist, not award)',
-      zh: '全国AI竞赛 AI Rookie 决赛入围（SonGul · 决赛入围，非获奖）',
-    },
-  },
-  {
-    id: 'hon-etandem',
-    date: null,
-    year: null,
-    isSelectionOnly: false,
-    title: {
-      ko: '국제 e-Tandem 최우수상',
-      en: 'Top Excellence Award, International e-Tandem Program',
-      zh: '国际e-Tandem项目最高优秀奖',
+      ko: '전국민 AI 경진대회 AI Rookie 본선 진출',
+      en: 'Finalist — AI Rookie National AI Competition',
+      zh: '全国AI竞赛 AI Rookie 决赛入围',
     },
   },
   {

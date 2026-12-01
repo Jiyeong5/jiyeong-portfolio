@@ -18,6 +18,7 @@ import {
   LANGUAGES_AND_QUALIFICATIONS,
   SCHOLARSHIPS,
   SELECTED_EXPERIENCES,
+  toLocalizedExperienceDate,
 } from '../data/experiences';
 import { CONTACT_CONFIG } from '../data/contact';
 import { computePriorAuditProgress } from '../utils/academicsCalc';
@@ -278,7 +279,7 @@ export function HomePage() {
                       {SELECTED_EXPERIENCES.slice(1, 4).map((e) => (
                         <li key={e.id} className="flex flex-wrap items-baseline gap-x-2">
                           <span className="font-data text-xs text-[#5B526B]">
-                            {e.date}
+                            {pick(toLocalizedExperienceDate(e.date))}
                           </span>
                           <span aria-hidden="true" className="text-[#5B526B]/50">·</span>
                           <span className="font-medium text-[#211B2C]">{pick(e.title)}</span>
@@ -573,24 +574,19 @@ export function HomePage() {
       {/* 10. HONORS & ACHIEVEMENTS */}
       <section aria-labelledby="honors-heading" className="py-20 sm:py-28 bg-[#FAF9FC]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-medium tracking-[0.16em] text-[#6D4EA6]">
-                {t.honorsSection.kicker}
-              </p>
-              <h2
-                id="honors-heading"
-                className="mt-2 font-editorial text-4xl sm:text-5xl font-medium text-[#211B2C]"
-              >
-                {t.honorsSection.headingLead}{' '}
-                <span className={`${locale === 'en' ? 'italic ' : ''}font-normal text-[#6D4EA6]`}>
-                  {t.honorsSection.headingEmphasis}
-                </span>
-              </h2>
-            </div>
-            <p className="text-xs text-[#5B526B] max-w-sm">
-              {t.honorsSection.selectionNotice}
+          <div>
+            <p className="text-xs font-medium tracking-[0.16em] text-[#6D4EA6]">
+              {t.honorsSection.kicker}
             </p>
+            <h2
+              id="honors-heading"
+              className="mt-2 font-editorial text-4xl sm:text-5xl font-medium text-[#211B2C]"
+            >
+              {t.honorsSection.headingLead}{' '}
+              <span className={`${locale === 'en' ? 'italic ' : ''}font-normal text-[#6D4EA6]`}>
+                {t.honorsSection.headingEmphasis}
+              </span>
+            </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">

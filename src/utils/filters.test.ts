@@ -11,7 +11,12 @@ import {
 } from './filters';
 
 import { PROFILE } from '../data/profile';
-import { HONORS } from '../data/experiences';
+import {
+  GLOBAL_EXPERIENCES,
+  HONORS,
+  SELECTED_EXPERIENCES,
+  toLocalizedExperienceDate,
+} from '../data/experiences';
 import { ko } from '../locales/ko';
 import { en } from '../locales/en';
 import { zh } from '../locales/zh';
@@ -58,7 +63,7 @@ test('archive builds unified records and handles undated items cleanly without d
   assert.deepEqual(years, ['2026', '2025', '2024']);
 
   const undated = filterArchiveEntries(entries, '', 'all', 'undated', 'ko');
-  assert.ok(undated.length >= 5);
+  assert.ok(undated.length >= 4);
   assert.ok(undated.every((u) => u.year === null));
 
   const searchRes = filterArchiveEntries(entries, 'MuJoCo', 'research', 'all', 'en');
@@ -67,6 +72,49 @@ test('archive builds unified records and handles undated items cleanly without d
   const songulHonors = HONORS.filter((h) => h.projectId === 'songul');
   assert.equal(songulHonors.length, 2);
   assert.equal(songulHonors.filter((h) => h.isSelectionOnly).length, 1);
+});
+
+test('experiences and honors reflect ongoing G101 lab, completed AI agent course, clean finalist wording, and e-Tandem award removal', () => {
+  const lab = SELECTED_EXPERIENCES.find((e) => e.id === 'exp-lab');
+  assert.ok(lab);
+  assert.equal(lab.isOngoing, true);
+  assert.deepEqual(toLocalizedExperienceDate(lab.date), {
+    ko: '2025.03–현재',
+    en: '2025.03–Present',
+    zh: '2025.03–至今',
+  });
+  assert.equal(lab.title.ko, '인공지능융합연구소(G101) 학부연구생');
+  assert.equal(lab.title.en, 'Undergraduate Researcher, AI Convergence Research Institute (G101)');
+  assert.equal(lab.title.zh, '人工智能融合研究所（G101）本科生研究员');
+
+  const agent = SELECTED_EXPERIENCES.find((e) => e.id === 'exp-agent');
+  assert.ok(agent);
+  assert.equal(agent.date, '2026.09~2026.12');
+  assert.equal(agent.title.ko, '다국어 AI 에이전트 개발 고급과정 이수');
+  assert.equal(agent.organization?.ko, '부산외국어대학교 AI부트캠프사업단-모두의 연구소');
+  assert.equal(agent.organization?.en, 'BUFS AI Bootcamp × MODULABS');
+  assert.equal(agent.organization?.zh, '釜山外国语大学AI训练营项目组 × MODULABS');
+
+  // e-Tandem award removed, but global exchange retained
+  assert.equal(HONORS.some((h) => h.id === 'hon-etandem'), false);
+  assert.equal(GLOBAL_EXPERIENCES.some((g) => g.id === 'glob-etandem'), true);
+  const archiveEntries = buildArchiveEntries();
+  assert.equal(archiveEntries.some((a) => a.id === 'arch-hon-hon-etandem'), false);
+  assert.equal(archiveEntries.some((a) => a.id === 'arch-glob-glob-etandem'), true);
+
+  // AI Rookie keeps isSelectionOnly while removing negative phrases
+  const rookie = HONORS.find((h) => h.id === 'hon-ai-rookie');
+  assert.ok(rookie);
+  assert.equal(rookie.isSelectionOnly, true);
+  assert.equal(rookie.title.ko, '전국민 AI 경진대회 AI Rookie 본선 진출');
+  assert.equal(rookie.title.en, 'Finalist — AI Rookie National AI Competition');
+  assert.equal(rookie.title.zh, '全国AI竞赛 AI Rookie 决赛入围');
+
+  const combinedText = JSON.stringify({ HONORS, PROJECTS, archiveEntries, ko, en, zh });
+  assert.equal(/수상 아님|not award|非获奖/i.test(combinedText), false);
+  assert.equal(ko.pages.experiences.sections.honors, '수상 이력');
+  assert.equal(en.pages.experiences.sections.honors, 'Honors & Awards');
+  assert.equal(zh.pages.experiences.sections.honors, '获奖与荣誉');
 });
 
 test('hunmin project enforces verified 3 Sandbox metrics, official logo, architecture, and 3 PDF resources', () => {

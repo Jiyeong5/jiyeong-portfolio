@@ -1,7 +1,13 @@
 import { LocalizedText } from '../locales/types';
 import { PROJECTS } from './projects';
 import { RESEARCH_NOTES } from './research';
-import { GLOBAL_EXPERIENCES, HONORS, SCHOLARSHIPS, SELECTED_EXPERIENCES } from './experiences';
+import {
+  GLOBAL_EXPERIENCES,
+  HONORS,
+  SCHOLARSHIPS,
+  SELECTED_EXPERIENCES,
+  toLocalizedExperienceDate,
+} from './experiences';
 import { SEMESTER_RECORDS } from './academics';
 
 export type ArchiveCategory = 'project' | 'academic' | 'experience' | 'honor' | 'research';
@@ -63,7 +69,7 @@ export function buildArchiveEntries(): ArchiveEntry[] {
       id: `arch-exp-${e.id}`,
       category: 'experience',
       year: e.year,
-      dateLabel: { ko: e.date, en: e.date, zh: e.date },
+      dateLabel: toLocalizedExperienceDate(e.date),
       title: e.title,
       summary: e.detail,
       tags,
@@ -111,9 +117,9 @@ export function buildArchiveEntries(): ArchiveEntry[] {
       title: h.title,
       summary: h.isSelectionOnly
         ? {
-            ko: '본선 진출 (Finalist · 수상 아님)',
-            en: 'National Competition Finalist (not award)',
-            zh: '全国竞赛决赛入围（非获奖）',
+            ko: '본선 진출 (Finalist)',
+            en: 'National Competition Finalist',
+            zh: '全国竞赛决赛入围',
           }
         : { ko: '수상 이력', en: 'Award recognition', zh: '获奖记录' },
       tags: h.isSelectionOnly

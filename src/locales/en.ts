@@ -92,13 +92,12 @@ export const en: UIStrings = {
   },
   honorsSection: {
     kicker: 'Honors & Achievements',
-    headingLead: 'Scholarships, awards &',
-    headingEmphasis: 'verified recognitions',
+    headingLead: 'Scholarships &',
+    headingEmphasis: 'Honors & Awards',
     scholarshipsTitle: 'Scholarships',
-    honorsTitle: 'Awards & Finalist Selections',
+    honorsTitle: 'Honors & Awards',
     awardType: 'Award',
-    selectionType: 'Finalist Selection (Not Award)',
-    selectionNotice: 'Finalist selections are clearly separated from awards, and unconfirmed dates remain omitted until verified.',
+    selectionType: 'Finalist',
     datePending: 'Date pending',
   },
   researchSection: {
@@ -385,12 +384,11 @@ export const en: UIStrings = {
     experiences: {
       title: 'Experiences & Achievements',
       subtitle: 'Selected activities, international exchange, scholarships, honors, and language qualifications (separate from academics)',
-      selectedNotice: 'Listed activities represent selected experiences rather than an official university extracurricular completion transcript.',
       sections: {
         selected: 'Selected Experiences',
         global: 'Global Experiences',
         scholarships: 'Scholarships',
-        honors: 'Honors & Finalist Selections',
+        honors: 'Honors & Awards',
         languages: 'Languages & Qualifications',
       },
       languageNote: 'Only Korean, English (TOEIC 880, test date pending), Chinese (double major), and Azure AI Fundamentals (AI-900) are listed.',

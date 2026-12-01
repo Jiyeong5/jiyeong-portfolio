@@ -93,12 +93,11 @@ export const ko: UIStrings = {
   honorsSection: {
     kicker: 'Honors & Achievements',
     headingLead: '장학 이력과',
-    headingEmphasis: '수상 및 선정 기록',
+    headingEmphasis: '수상 이력',
     scholarshipsTitle: '장학 이력',
-    honorsTitle: '수상 및 본선 선정',
+    honorsTitle: '수상 이력',
     awardType: '수상',
-    selectionType: '본선 선정 (수상 아님)',
-    selectionNotice: '본선 선정과 수상을 명확히 구분하며, 연도가 확인 중인 기록은 연도를 비워 둡니다.',
+    selectionType: '본선 진출',
     datePending: '연도 확인 중',
   },
   researchSection: {
@@ -385,12 +384,11 @@ export const ko: UIStrings = {
     experiences: {
       title: '경험과 성취',
       subtitle: '연구실·TA·멘토링·국제교류·장학·수상 및 어학·자격 기록 (학업 이수와 분리 관리)',
-      selectedNotice: '아래 활동 목록은 주요 경험 발췌본이며, 대학 공식 비교과 이수 증명 전체 목록이 아닙니다.',
       sections: {
         selected: '주요 활동 및 경력',
         global: '국제교류 및 어학연수',
         scholarships: '장학 이력',
-        honors: '수상 및 본선 선정',
+        honors: '수상 이력',
         languages: '언어 및 자격증',
       },
       languageNote: '한국어·영어·중국어 3개 언어와 확인된 공인 점수(TOEIC 880, 응시일 확인 중) 및 AI-900 자격만 표기합니다.',

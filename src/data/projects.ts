@@ -934,9 +934,9 @@ export const PROJECTS: ProjectItem[] = [
           zh: '全国AI竞赛 AI Rookie 决赛入围',
         },
         recognitionType: {
-          ko: 'National Competition Finalist (본선 진출 · 수상 아님)',
-          en: 'National Competition Finalist (Selection, not award)',
-          zh: 'National Competition Finalist（全国竞赛决赛入围，非获奖）',
+          ko: 'National Competition Finalist (본선 진출)',
+          en: 'National Competition Finalist',
+          zh: 'National Competition Finalist（全国竞赛决赛入围）',
         },
       },
     ],
